@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.demo.dto.EmployeeDTO;
 import com.example.demo.service.EmployeeService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -26,7 +27,7 @@ public class EmployeeController {
 	private final EmployeeService service;
 
 	@PostMapping
-	public EmployeeDTO create(@RequestBody EmployeeDTO dto) {
+	public EmployeeDTO create(@Valid @RequestBody EmployeeDTO dto) {
 		return service.create(dto);
 	}
 

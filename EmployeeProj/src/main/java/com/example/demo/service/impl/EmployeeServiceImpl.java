@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.EmployeeDTO;
 import com.example.demo.entity.Employee;
+import com.example.demo.exceptions.EmployeeNotFoundException;
 import com.example.demo.repository.EmployeeRepository;
 import com.example.demo.service.EmployeeService;
 
@@ -21,7 +22,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 	private EmployeeDTO toDTO(Employee emp) {
 		EmployeeDTO dto = new EmployeeDTO();
-		dto.setId(emp.getId());
+		
 		dto.setName(emp.getName());
 		dto.setEmail(emp.getEmail());
 		dto.setDepartment(emp.getDepartment());
@@ -31,7 +32,6 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 	private Employee toEntity(EmployeeDTO dto) {
 		Employee emp = new Employee();
-		emp.setId(dto.getId());
 		emp.setName(dto.getName());
 		emp.setEmail(dto.getEmail());
 		emp.setDepartment(dto.getDepartment());
@@ -55,7 +55,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 	@Override
 	public EmployeeDTO getById(Long id) {
 		log.info("Fetching employee by id: {}", id);
-		Employee emp = repo.findById(id).orElseThrow(() -> new RuntimeException("Employee not found"));
+		Employee emp = repo.findById(id).orElseThrow(() -> new EmployeeNotFoundException("Employee not found"));
 		return toDTO(emp);
 	}
 
